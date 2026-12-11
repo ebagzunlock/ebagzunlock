@@ -361,7 +361,12 @@ export async function onRequestPost({ request, env }) {
   try {
     const stripeResponse = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
-      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2026-09-30.endive" },
+      headers: {
+        Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Stripe-Version": "2026-09-30.endive",
+        "Idempotency-Key": `checkout-session-${orderNumber}`
+      },
       body: params
     });
     const session = await stripeResponse.json();
