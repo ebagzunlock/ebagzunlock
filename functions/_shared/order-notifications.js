@@ -85,7 +85,8 @@ ${logo}
 <tr style="background:#081321"><td style="padding:12px 9px;color:#fff;font-size:11px;font-weight:bold">PRESTATION</td><td style="padding:12px 9px;color:#fff;font-size:11px;font-weight:bold">APPAREIL ET MODÈLE</td><td align="right" style="padding:12px 9px;color:#fff;font-size:11px;font-weight:bold">MONTANT</td></tr>
 <tr><td style="padding:14px 9px;border-bottom:1px solid #29425d;color:#f5f8fc;font-size:13px">${safeService}</td><td style="padding:14px 9px;border-bottom:1px solid #29425d;color:#f5f8fc;font-size:13px">${serviceDetails}</td><td align="right" style="padding:14px 9px;border-bottom:1px solid #29425d;color:#f5f8fc;font-size:13px;white-space:nowrap">${amountText} €</td></tr>
 <tr><td colspan="2" style="padding:17px 9px;color:#fff;font-weight:bold">TOTAL PAYÉ</td><td align="right" style="padding:17px 9px;color:#8fc5ff;font-size:20px;font-weight:bold;white-space:nowrap">${amountText} €</td></tr></table>
-<div style="margin:28px auto 10px;padding:16px;text-align:center;border:1px solid #d9b66f;border-radius:8px;color:#fff;font-size:14px;line-height:1.7">Votre paiement est confirmé. Le lien de téléchargement de votre logiciel vous sera envoyé séparément par notre équipe après vérification de la commande.</div>
+<div style="margin:28px auto 10px;text-align:center;color:#d9b66f;font-size:16px;font-weight:bold">SETUP CODE</div>
+<div style="padding:14px 10px;text-align:center;border:1px solid #d9b66f;border-radius:8px;color:#fff;font-size:16px;font-weight:bold;letter-spacing:1px">${safeSetupCode || "COMMUNIQUÉ SÉPARÉMENT PAR NOTRE ÉQUIPE"}</div>
 <p style="margin:28px 0 8px;text-align:center;color:#fff;font-size:16px;font-weight:bold">Merci pour votre confiance.</p><p style="margin:0 0 18px;text-align:center;color:#c3cfdd;line-height:1.6;font-size:13px">Pour toute question, notre équipe reste à votre disposition.</p>
 <div style="text-align:center;font-size:13px;line-height:2"><div><a href="tel:+33764027733" style="color:#8fc5ff;text-decoration:none">+33 7 64 02 77 33</a></div><div><a href="mailto:ebagzunlock@outlook.fr" style="color:#8fc5ff;text-decoration:none">ebagzunlock@outlook.fr</a></div><div><a href="https://ebagzunlock.com" style="color:#8fc5ff;text-decoration:none">https://ebagzunlock.com</a></div></div>
 <div style="margin-top:22px;border-top:2px solid #2f8fe5;padding:18px 8px 4px;text-align:center;font-size:11px;color:#9fb8d2">ebagzunlock — Copyright © 2026. Tous droits réservés.</div>
@@ -151,7 +152,7 @@ ${orderRows.map(([label, value]) => `<tr><td style="padding:10px 8px;border-bott
     text: [
       `Bonjour ${name},`,
       "",
-      "Nous confirmons la réception de votre paiement et de votre commande. Le lien de téléchargement du logiciel vous sera envoyé séparément par notre équipe après vérification.",
+      "Nous confirmons la réception de votre paiement et de votre commande.",
       `N° ${orderNumber}`,
       name,
       email,
@@ -163,8 +164,8 @@ ${orderRows.map(([label, value]) => `<tr><td style="padding:10px 8px;border-bott
       `Montant : ${amountText} €`,
       `TOTAL PAYÉ : ${amountText} €`,
       "",
-      "Livraison du logiciel",
-      "Le lien de téléchargement vous sera envoyé séparément par notre équipe après vérification de la commande.",
+      "SETUP CODE",
+      setupCode || "Communiqué séparément par notre équipe",
       "",
       "Merci pour votre confiance.",
       "Pour toute question concernant votre commande, notre équipe reste à votre disposition.",
