@@ -76,8 +76,8 @@ export async function sendOrderNotifications(session, env) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#101f31;border:1px solid #29425d;border-radius:14px;overflow:hidden">
 <tr><td style="padding:28px 24px 22px;text-align:center;background:#081321">
 ${logo}
-<div style="font-size:13px;font-weight:bold;letter-spacing:1px;color:#f5f8fc">SERVICES DE DÉVERROUILLAGE</div>
-<div style="margin-top:4px;font-size:13px;font-weight:bold;letter-spacing:1px;color:#f5f8fc">&amp; CRÉATION DE SITE WEB</div>
+<div style="font-size:13px;font-weight:bold;letter-spacing:1px;color:#f5f8fc">LOGICIELS EBAGZUNLOCK</div>
+<div style="margin-top:4px;font-size:13px;color:#aab7c7">Diagnostic, réparation et réinstallation Apple</div>
 <div style="margin-top:22px;font-size:20px;font-weight:bold;color:#d9b66f">N° ${safeOrderNumber}</div>
 </td></tr><tr><td style="padding:26px 24px">
 <div style="text-align:center;line-height:1.9;margin-bottom:25px;color:#f5f8fc;font-size:14px"><div>${safeName}</div><div>${safeEmail}</div><div>${safePhone}</div>${safeAddress ? `<div>${safeAddress}</div>` : ""}</div>
@@ -106,7 +106,7 @@ ${logo}
     ["Informations complémentaires", message || "Aucune"]
   ];
   const orderText = [
-    `NOUVELLE COMMANDE PAYÉE — EBAGZUNLOCK`,
+    `NOUVELLE COMMANDE PAYÉE — EBAGZUNLOCK — ENVOI MANUEL DU LIEN À EFFECTUER`,
     "",
     ...orderRows.map(([label, value]) => `${label} : ${value}`),
     `Référence Stripe : ${session.id}`
@@ -114,7 +114,7 @@ ${logo}
   const orderHtml = `<!doctype html><html lang="fr"><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:24px 12px;background:#081321;font-family:Arial,Helvetica,sans-serif;color:#f5f8fc">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#101f31;border:1px solid #29425d;border-radius:14px;overflow:hidden">
-<tr><td style="padding:28px 24px;text-align:center;background:#081321">${logo}<div style="font-size:20px;font-weight:bold;color:#d9b66f">Nouvelle commande payée</div><div style="margin-top:8px;color:#f5f8fc">N° ${safeOrderNumber}</div></td></tr>
+<tr><td style="padding:28px 24px;text-align:center;background:#081321">${logo}<div style="font-size:20px;font-weight:bold;color:#d9b66f">Commande payée — lien à envoyer</div><div style="margin-top:8px;color:#f5f8fc">N° ${safeOrderNumber}</div></td></tr>
 <tr><td style="padding:22px 24px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
 ${orderRows.map(([label, value]) => `<tr><td style="padding:10px 8px;border-bottom:1px solid #29425d;color:#9fb8d2;font-size:13px;vertical-align:top">${escapeHtml(label)}</td><td style="padding:10px 8px;border-bottom:1px solid #29425d;color:#f5f8fc;font-size:13px;vertical-align:top">${escapeHtml(value)}</td></tr>`).join("")}
 </table><p style="margin:20px 0 0;color:#9fb8d2;font-size:12px">Référence Stripe : ${escapeHtml(session.id)}</p></td></tr></table></body></html>`;
@@ -147,7 +147,7 @@ ${orderRows.map(([label, value]) => `<tr><td style="padding:10px 8px;border-bott
   await sendEmail({
     from: "ebagzunlock <commandes@ebagzunlock.com>",
     to: [email],
-    subject: `Votre facture ${orderNumber} — EBAGZUNLOCK`,
+    subject: `Confirmation de paiement ${orderNumber} — EBAGZUNLOCK`,
     html: invoiceHtml,
     text: [
       `Bonjour ${name},`,
