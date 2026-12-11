@@ -293,10 +293,10 @@ const orderData=await orderResponse.json();
 if(!orderResponse.ok||orderData.success!==true)throw new Error(orderData.error||"La confirmation automatique a échoué. Réessayez.");
 document.getElementById("check").hidden=false;
 document.getElementById("title").textContent="Commande confirmée et paiement reçu";
-document.getElementById("message").textContent="Votre commande a bien été envoyée. Votre facture vient également d'être envoyée par e-mail.";
+document.getElementById("message").textContent="Votre paiement est confirmé. Votre confirmation a été envoyée par e-mail. Notre équipe vous transmettra séparément les informations de téléchargement.";
 document.getElementById("ok").hidden=false;
 if(orderData.invoiceHtml){document.getElementById("invoice-frame").srcdoc=orderData.invoiceHtml;document.getElementById("invoice-preview").hidden=false;}
-try{sessionStorage.removeItem("ebagzunlock-pending-payment");sessionStorage.removeItem("ebagzunlock-pending-order");}catch(error){}
+try{sessionStorage.removeItem("ebagzunlock-pending-payment");sessionStorage.removeItem("ebagzunlock-pending-order");sessionStorage.removeItem("ebagzunlock-order-number");sessionStorage.removeItem("ebagzunlock-order-signature");sessionStorage.removeItem("ebagzunlock-checkout-session");sessionStorage.removeItem("ebagzunlock-consent-accepted");}catch(error){}
 }catch(error){
 statusEl.textContent=error.message||"Une erreur est survenue.";
 document.getElementById("title").textContent="Confirmation en attente";
