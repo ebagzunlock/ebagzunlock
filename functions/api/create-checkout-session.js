@@ -227,7 +227,12 @@ const CATALOGUE = {
 
 
 export async function onRequestPost({ request, env }) {
-  if (!env.STRIPE_SECRET_KEY) return Response.json({ error: "La clé Stripe n'est pas configurée." }, { status: 503 });
+  const publishableKey = typeof env.STRIPE_PUBLISHABLE_KEY === "string"
+    ? env.STRIPE_PUBLISHABLE_KEY.trim()
+    : "";
+  if (!env.STRIPE_SECRET_KEY || !/^pk_(live|test)_[A-Za-z0-9]+$/.test(publishableKey)) {
+    return Response.json({ error: "La configuration Stripe du serveur est incomplète." }, { status: 503 });
+  }
 
   const origin = request.headers.get("Origin");
   const siteOrigin = new URL(request.url).origin;
@@ -364,7 +369,10 @@ export async function onRequestPost({ request, env }) {
       console.error("Stripe error:", session);
       return Response.json({ error: "Stripe n'a pas pu créer le paiement." }, { status: 502 });
     }
-    return Response.json({ client_secret: session.client_secret });
+    return Response.json({
+      client_secret: session.client_secret,
+      publishable_key: publishableKey
+    });
   } catch (error) {
     console.error("Checkout error:", error);
     return Response.json({ error: "Impossible de contacter Stripe." }, { status: 502 });

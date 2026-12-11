@@ -235,7 +235,6 @@ html[data-theme="light"] .logo,html[data-theme="light"] .logo .apple-mark,html[d
 </main>
 <script>
 "use strict";
-const PUBLISHABLE_KEY="pk_live_51UbXTXAuSeQN55dol0Y84wSqIptl2PNlLtFmISWNz9w1O9KKw1F2i6ExAIjJRptkPC1gLDuRMuHUWyjNG6I32J1t0034oIof1e";
 const params=new URLSearchParams(location.search);
 let stripeReady=false;
 if(sessionStorage.getItem("ebagzunlock-consent-accepted")!=="true"){location.replace("/recapitulatif.html");}
@@ -296,19 +295,16 @@ const button=document.getElementById("pay-button");
 button.disabled=true;
 try{
 if(!window.Stripe)throw new Error("Le service de paiement Stripe ne se charge pas. Actualisez la page.");
-const stripe=Stripe(PUBLISHABLE_KEY);
-const clientSecretPromise=(async()=>{
 const response=await fetch("/api/create-checkout-session",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({...selection,customer,orderNumber:sessionStorage.getItem("ebagzunlock-order-number")||"",consentAccepted:sessionStorage.getItem("ebagzunlock-consent-accepted")==="true",locale:(localStorage.getItem("ebagzunlock-language")||"fr")})
 });
 const data=await response.json();
-if(!response.ok||!data.client_secret)throw new Error(data.error||"Impossible de préparer le paiement.");
-return data.client_secret;
-})();
+ if(!response.ok||!data.client_secret||!/^pk_(live|test)_[A-Za-z0-9]+$/.test(data.publishable_key||""))throw new Error(data.error||"Impossible de préparer le paiement.");
+ const stripe=Stripe(data.publishable_key);
 const checkout=stripe.initCheckoutElementsSdk({
-clientSecret:clientSecretPromise,
+ clientSecret:data.client_secret,
 elementsOptions:{
 appearance:{
 theme:"night",
