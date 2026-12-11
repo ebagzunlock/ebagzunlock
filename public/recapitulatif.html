@@ -264,16 +264,33 @@ device:params.get("device")||savedSelection.device||"",
 model:params.get("model")||savedSelection.model||"",
 choice:params.get("choice")||savedSelection.choice||savedSelection.system||""
 };
-// Le numéro de commande est attribué dès l'ouverture du récapitulatif et conservé jusqu'à la facture.
-let orderNumber="";
-try{orderNumber=sessionStorage.getItem("ebagzunlock-order-number")||"";}catch(error){}
-if(!/^[A-Z0-9]{14}$/.test(orderNumber)){
+// Un numéro reste stable pour une même commande, mais change dès que son contenu change.
+const orderSignature=JSON.stringify({
+ selection,
+ customer:{
+  name:String(customer.name||"").trim(),
+  email:String(customer.email||"").trim().toLowerCase(),
+  phone:String(customer.phone||"").trim(),
+  identifier:String(customer.identifier||"").trim(),
+  message:String(customer.message||"").trim()
+ }
+});
+let orderNumber="",previousSignature="";
+try{
+ orderNumber=sessionStorage.getItem("ebagzunlock-order-number")||"";
+ previousSignature=sessionStorage.getItem("ebagzunlock-order-signature")||"";
+}catch(error){}
+if(!/^[A-Z0-9]{14}$/.test(orderNumber)||previousSignature!==orderSignature){
  const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
  const bytes=new Uint8Array(14);
  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
  else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
  orderNumber=Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
- try{sessionStorage.setItem("ebagzunlock-order-number",orderNumber);}catch(error){}
+ try{
+  sessionStorage.setItem("ebagzunlock-order-number",orderNumber);
+  sessionStorage.setItem("ebagzunlock-order-signature",orderSignature);
+  sessionStorage.removeItem("ebagzunlock-checkout-session");
+ }catch(error){}
 }
 document.getElementById("order-number").textContent="N° "+orderNumber;
 const updateSystemsByDevice={iPhone:"iOS",iPad:"iPadOS",MacBook:"macOS","Apple Watch":"watchOS"};
