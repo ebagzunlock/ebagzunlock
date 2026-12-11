@@ -313,13 +313,20 @@ export async function onRequestPost({ request, env }) {
     }
     stripeCustomer = lookup.data && lookup.data[0];
     if (!stripeCustomer) {
+      // Une même adresse e-mail doit toujours produire le même Customer Stripe,
+      // même si deux requêtes de paiement arrivent simultanément.
+      const emailDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email.toLowerCase()));
+      const emailKey = Array.from(new Uint8Array(emailDigest), byte => byte.toString(16).padStart(2, "0")).join("");
       const customerParams = new URLSearchParams();
       customerParams.set("email", email);
-      customerParams.set("name", name);
-      if (phone) customerParams.set("phone", phone);
       const createCustomerResponse = await fetch("https://api.stripe.com/v1/customers", {
         method: "POST",
-        headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded", "Stripe-Version": "2026-09-30.endive" },
+        headers: {
+          Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Stripe-Version": "2026-09-30.endive",
+          "Idempotency-Key": `ebagzunlock-customer-${emailKey}`
+        },
         body: customerParams
       });
       stripeCustomer = await createCustomerResponse.json();
